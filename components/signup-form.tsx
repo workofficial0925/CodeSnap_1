@@ -11,6 +11,7 @@ import React from "react";
 import { EyeFilledIcon, EyeSlashFilledIcon } from "@nextui-org/shared-icons";
 import { Divider } from "@nextui-org/divider";
 import { toast } from "sonner";
+import Image from "next/image";
 
 import { Google } from "./icons";
 
@@ -47,63 +48,60 @@ const SignUpForm = () => {
     });
 
     const onSubmit = async (values: z.infer<typeof FormSchema>) => {
-        const userPromise = new Promise(async (resolve, reject) => {
-            setIsLoading(true);
+        setIsLoading(true);
 
-            try {
-                const response = await fetch("/api/user", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        name: values.name,
-                        email: values.email,
-                        password: values.password,
-                    }),
-                });
+        try {
+            const response = await fetch("/api/user", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    name: values.name,
+                    email: values.email,
+                    password: values.password,
+                }),
+            });
 
-                if (response.ok) {
-                    const data = await response.json();
-
-                    resolve(data);
-                } else {
-                    reject(new Error("An error occurred"));
-                }
-            } catch (error) {
-                reject(error);
-            } finally {
-                setIsLoading(false);
+            if (response.ok) {
+                router.push("/sign-in");
+                toast.success("Signed up successfully.");
+            } else {
+                toast.error("An error occurred. Please try again.");
             }
-        });
-
-        toast.promise(userPromise, {
-            loading: "Creating account...",
-            success: "account has been created successfully.",
-            error: "An error occurred. Please try again later.",
-        });
-
-        userPromise.then(() => {
-            router.push("/sign-in");
-        });
+        } catch (error) {
+            toast.error(
+                "An unexpected error occurred. Please try again later.",
+            );
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
-        <>
-            <div className="mb-6 grid gap-2">
-                <h1 className="text-center text-2xl font-[500] lg:text-3xl">
-                    Create account
+        <div className="m-auto w-full max-w-lg">
+            <Image
+                alt="CoalTrack logo"
+                className="m-auto mb-4 md:mx-0 md:mb-6"
+                height={50}
+                src="/CoalTrack.png"
+                width={50}
+            />
+            <div className="mb-4 grid gap-2 text-center md:mb-6 md:text-left">
+                <h1 className="text-xl font-bold">
+                    Create a CoalTrack account
                 </h1>
-                <p className="text-center text-sm opacity-70">
-                    Join CoalTrack Today and Start Managing Your Projects
-                    Efficiently
+                <p className="opacity-70">
+                    Already have an account?&nbsp;
+                    <Link href="/sign-in">Sign in</Link>.
                 </p>
             </div>
             <form
-                className="m-auto grid w-full max-w-lg content-center gap-6"
+                className="grid content-center gap-4"
                 onSubmit={form.handleSubmit(onSubmit)}
             >
                 <Input
+                    isDisabled={isLoading}
                     label="Name"
                     placeholder="John Doe"
                     required={false}
@@ -112,6 +110,7 @@ const SignUpForm = () => {
                     isInvalid={!!form.formState.errors.name}
                 />
                 <Input
+                    isDisabled={isLoading}
                     label="Email"
                     placeholder="mail@example.com"
                     required={false}
@@ -134,6 +133,7 @@ const SignUpForm = () => {
                             )}
                         </button>
                     }
+                    isDisabled={isLoading}
                     isInvalid={!!form.formState.errors.password}
                     label="Password"
                     placeholder="Enter your password"
@@ -143,6 +143,7 @@ const SignUpForm = () => {
                     errorMessage={form.formState.errors.password?.message}
                 />
                 <Input
+                    isDisabled={isLoading}
                     required={false}
                     {...form.register("confirmPassword")}
                     endContent={
@@ -174,7 +175,7 @@ const SignUpForm = () => {
                     isLoading={isLoading}
                     type="submit"
                 >
-                    Sign Up
+                    {!isLoading && "Create account"}
                 </Button>
                 <div className="grid grid-cols-[1fr,_auto,_1fr] items-center gap-2">
                     <Divider />
@@ -189,17 +190,21 @@ const SignUpForm = () => {
                     Sign up with Google
                 </Button>
                 <p className="text-center text-sm opacity-80">
-                    If you already have an account, please&nbsp;
-                    <Link
-                        className="text-sm font-semibold"
-                        href="/sign-in"
-                        underline="always"
-                    >
-                        Sign in
+                    {"By signing up, you agree to our "}
+                    <Link className="text-sm font-semibold" href="/sign-in">
+                        terms
+                    </Link>
+                    {", "}
+                    <Link className="text-sm font-semibold" href="/sign-in">
+                        acceptable use
+                    </Link>
+                    {", and "}
+                    <Link className="text-sm font-semibold" href="/sign-in">
+                        privacy policy
                     </Link>
                 </p>
             </form>
-        </>
+        </div>
     );
 };
 
