@@ -5,8 +5,8 @@ interface IconSvgProps extends SVGProps<SVGSVGElement> {
     size?: number;
 }
 
-// Google Logo
-export const Google: React.FC<IconSvgProps> = ({
+// GoogleIcon Logo
+export const GoogleIcon: React.FC<IconSvgProps> = ({
     size = 36,
     width,
     height,
