@@ -1,6 +1,7 @@
 import { Radio } from "@nextui-org/radio";
 import { RadioProps } from "@nextui-org/radio";
 import { cn } from "@nextui-org/theme";
+import React from "react";
 
 interface CustomRadioProps extends RadioProps {
     children: React.ReactNode;

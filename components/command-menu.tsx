@@ -22,7 +22,7 @@ import {
     CommandItem,
     CommandList,
     CommandSeparator,
-} from "@/components/ui/command";
+} from "@/components/command";
 
 export const CommandMenu = () => {
     const [open, setOpen] = useState(false);

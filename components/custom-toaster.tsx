@@ -19,6 +19,7 @@ export default function CustomToaster() {
                     />
                 ),
             }}
+            position="bottom-center"
             theme={`dark`}
             toastOptions={{
                 classNames: {
